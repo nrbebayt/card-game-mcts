@@ -1,0 +1,283 @@
+[gd_scene load_steps=38 format=3 uid="uid://gvbxtlbqnp58"]
+
+[ext_resource type="Script" uid="uid://c8uyqflb78ge5" path="res://CardGame/Scenes/Card3D.cs" id="1_d5n7a"]
+[ext_resource type="PackedScene" uid="uid://dymff2ejspo2u" path="res://CardGame/Scenes/Card2D.tscn" id="1_eeaw3"]
+[ext_resource type="Texture2D" uid="uid://br4aqyu06cpay" path="res://CardGame/Assets/Misc/CardBorderGlow.png" id="3_h3wk3"]
+[ext_resource type="Shader" uid="uid://dgobgh4dr23gm" path="res://CardGame/Scenes/Card3D.gdshader" id="3_tphpc"]
+[ext_resource type="Texture2D" uid="uid://dwd1naneblwpw" path="res://CardGame/Assets/CreatureArtFull/Potplant.png" id="3_xkd75"]
+[ext_resource type="Texture2D" uid="uid://1vswhdhk3wdv" path="res://CardGame/Assets/Misc/CardBack.png" id="4_jtbib"]
+[ext_resource type="Script" uid="uid://ovufydlo8i4" path="res://CardGame/Scenes/ProtrudingSprite3D.cs" id="4_mpwix"]
+[ext_resource type="Texture2D" uid="uid://dje46wpul304w" path="res://CardGame/Assets/Misc/CardConeParticle.png" id="6_uussg"]
+[ext_resource type="PackedScene" uid="uid://bkpt32b8mr3dx" path="res://CardGame/Assets/Misc/CardLabel.tscn" id="7_uussg"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_d5n7a"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tphpc"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_tphpc")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_d5n7a")
+shader_parameter/color_to_glow = Color(0.039215688, 0.039215688, 0.039215688, 1)
+shader_parameter/enabled = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3wk3"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_h3wk3")
+texture_filter = 0
+
+[sub_resource type="Curve" id="Curve_mpwix"]
+_data = [Vector2(0, 0.3496889), 0.0, 0.0, 0, 0, Vector2(0.24661246, 1), 0.0, 0.0, 0, 0, Vector2(0.5518134, 1), -5.025866, -5.025866, 0, 0, Vector2(1, 0), 0.014473152, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2yr1s"]
+curve = SubResource("Curve_mpwix")
+
+[sub_resource type="Curve" id="Curve_uussg"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 1.0033042), 0.0, 0.28118172, 0, 0, Vector2(1, 1.1186087), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ejs8q"]
+curve = SubResource("Curve_uussg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jtbib"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0.01)
+scale_curve = SubResource("CurveTexture_ejs8q")
+color = Color(0.24313726, 0.56078434, 1, 1)
+alpha_curve = SubResource("CurveTexture_2yr1s")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tphpc"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uussg"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0.01)
+scale_curve = SubResource("CurveTexture_ejs8q")
+color = Color(0.6785509, 0.8101813, 0.9999986, 1)
+alpha_curve = SubResource("CurveTexture_2yr1s")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_na38n"]
+size = Vector3(0.40600586, 0.12011719, 0.47265625)
+
+[sub_resource type="Curve" id="Curve_3jcdq"]
+_limits = [-0.08, 0.08, 0.0, 1.0]
+_data = [Vector2(0, -0.08), 0.0, 0.0, 0, 0, Vector2(0.49593496, 0.08), 0.0, 0.0, 0, 0, Vector2(1, -0.08), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_3jcdq"]
+curve_y = SubResource("Curve_3jcdq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h3wk3"]
+direction = Vector3(0, 1, 0)
+spread = 0.0
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_3jcdq")
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpwix"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("3_xkd75")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_uussg"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_mpwix")
+size = Vector2(0.5, 0.5)
+center_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_h3wk3"]
+_limits = [0.25, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.41442305), 0.0, 0.0, 0, 0, Vector2(0.123176664, 1), 0.0, 0.0, 0, 0, Vector2(0.25121558, 0.42307693), 0.0, 0.0, 0, 0, Vector2(0.36952996, 1), 0.0, 0.0, 0, 0, Vector2(0.49756885, 0.42596155), 0.0, 0.0, 0, 0, Vector2(0.62236625, 1), 0.0, 0.0, 0, 0, Vector2(0.7439222, 0.42596155), 0.0, 0.0, 0, 0, Vector2(0.8670988, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.42596155), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="CurveTexture" id="CurveTexture_mpwix"]
+curve = SubResource("Curve_h3wk3")
+
+[sub_resource type="Gradient" id="Gradient_3jcdq"]
+offsets = PackedFloat32Array(0, 0.18960674, 0.44101125, 0.619382, 0.83567417)
+colors = PackedColorArray(0, 0.6392157, 1, 1, 0, 1, 0.5568628, 1, 0, 0.6392157, 1, 1, 0, 1, 0.69411767, 1, 0, 0.6392157, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h3wk3"]
+gradient = SubResource("Gradient_3jcdq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_na38n"]
+particle_flag_rotate_y = true
+angular_velocity_min = 29.999983
+angular_velocity_max = 29.999983
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_h3wk3")
+alpha_curve = SubResource("CurveTexture_mpwix")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jtbib"]
+transparency = 1
+cull_mode = 1
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_uussg")
+uv1_offset = Vector3(0, 0, 1.075)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mpwix"]
+material = SubResource("StandardMaterial3D_jtbib")
+top_radius = 0.2
+bottom_radius = 0.1
+height = 0.001
+cap_top = false
+
+[sub_resource type="Curve" id="Curve_jtbib"]
+_limits = [0.25, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.46634614), 0.0, 0.0, 0, 0, Vector2(0.1280389, 1), 0.0, 0.0, 0, 0, Vector2(0.25607777, 0.47500002), 0.0, 0.0, 0, 0, Vector2(0.3889789, 1), 0.0, 0.0, 0, 0, Vector2(0.5105348, 0.46346152), 0.0, 0.0, 0, 0, Vector2(0.62236625, 1), 0.0, 0.0, 0, 0, Vector2(0.7487844, 0.46634614), 0.0, 0.0, 0, 0, Vector2(0.87034035, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4721154), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="CurveTexture" id="CurveTexture_tphpc"]
+curve = SubResource("Curve_jtbib")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r2x6w"]
+particle_flag_rotate_y = true
+angular_velocity_min = 29.999983
+angular_velocity_max = 29.999983
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_h3wk3")
+alpha_curve = SubResource("CurveTexture_tphpc")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tphpc"]
+transparency = 1
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("6_uussg")
+uv1_offset = Vector3(0, 0, 1.075)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3jcdq"]
+material = SubResource("StandardMaterial3D_tphpc")
+top_radius = 0.155
+bottom_radius = 0.1
+height = 0.205
+cap_top = false
+cap_bottom = false
+
+[node name="Card3D" type="Area3D" node_paths=PackedStringArray("_card2D", "_subViewport", "_protrudingSprite", "_viewportTexture", "_borderGlowParticles", "_secondaryGlowParticles", "_healthLabel")]
+script = ExtResource("1_d5n7a")
+_card2D = NodePath("SubViewport/Card2D")
+_subViewport = NodePath("SubViewport")
+_protrudingSprite = NodePath("ProtrudingSprite3D")
+_viewportTexture = NodePath("ViewportTexture")
+_borderGlowParticles = NodePath("ViewportTexture/BorderGlowParticles")
+_secondaryGlowParticles = NodePath("ViewportTexture/SecondaryGlowParticles")
+_healthLabel = NodePath("MarginContainer")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(38, 46)
+render_target_clear_mode = 1
+render_target_update_mode = 1
+
+[node name="Card2D" parent="SubViewport" instance=ExtResource("1_eeaw3")]
+
+[node name="ViewportTexture" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_tphpc")
+transparent = false
+texture_filter = 0
+texture = SubResource("ViewportTexture_d5n7a")
+
+[node name="BorderGlowParticles" type="GPUParticles3D" parent="ViewportTexture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+material_override = SubResource("StandardMaterial3D_h3wk3")
+emitting = false
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_jtbib")
+draw_pass_1 = SubResource("QuadMesh_tphpc")
+
+[node name="SecondaryGlowParticles" type="GPUParticles3D" parent="ViewportTexture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.001)
+visible = false
+material_override = SubResource("StandardMaterial3D_h3wk3")
+emitting = false
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_uussg")
+draw_pass_1 = SubResource("QuadMesh_tphpc")
+
+[node name="ViewportTexture3" type="Sprite3D" parent="ViewportTexture"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.217361e-10, -0.0027849972)
+transparent = false
+texture_filter = 0
+texture = ExtResource("4_jtbib")
+
+[node name="ViewportTexture2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+texture_filter = 0
+texture = ExtResource("3_h3wk3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018510876)
+shape = SubResource("BoxShape3D_na38n")
+
+[node name="CollisionShape3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.018510876)
+visible = false
+size = Vector3(0.40600586, 0.12011719, 0.47265625)
+
+[node name="ProtrudingSprite3D" type="Node3D" parent="." node_paths=PackedStringArray("_creatureSprite3D", "_particleGroup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02357316, -0.046924844)
+visible = false
+script = ExtResource("4_mpwix")
+_creatureSprite3D = NodePath("CreatureSprite3D")
+_particleGroup = NodePath("Particles")
+
+[node name="CreatureSprite3D" type="GPUParticles3D" parent="ProtrudingSprite3D"]
+transform = Transform3D(1, 0, 0, 0, 0.54490244, 0.83849925, 0, -0.83849925, 0.54490244, 0, 0.087149076, -0.035336077)
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_h3wk3")
+draw_pass_1 = SubResource("QuadMesh_uussg")
+
+[node name="Particles" type="Node3D" parent="ProtrudingSprite3D"]
+transform = Transform3D(1, 0, 0, 0, 0.7407457, 0.6717852, 0, -0.6717852, 0.7407457, 0, 0.06583752, -0.025071621)
+
+[node name="GPUParticles3D3" type="GPUParticles3D" parent="ProtrudingSprite3D/Particles"]
+transform = Transform3D(1, 0, 0, 0, 0.9323112, -0.36165696, 0, 0.36165696, 0.9323112, 0, -0.036734223, 0.009810101)
+amount = 1
+lifetime = 20.000000000000004
+speed_scale = 4.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_na38n")
+draw_pass_1 = SubResource("CylinderMesh_mpwix")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="ProtrudingSprite3D/Particles"]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.99914646, 0.041317612, 0, -0.041317612, 0.9991462, 0, -0.0075499117, 0.018656492)
+amount = 1
+lifetime = 20.000000000000004
+preprocess = 1.3
+speed_scale = 4.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_r2x6w")
+draw_pass_1 = SubResource("CylinderMesh_3jcdq")
+
+[node name="MarginContainer" parent="." instance=ExtResource("7_uussg")]
+
+[node name="Node2D" parent="MarginContainer/MarginContainer" index="0"]
+theme_override_font_sizes/normal_font_size = 40
+
+[editable path="MarginContainer"]

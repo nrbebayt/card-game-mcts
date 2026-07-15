@@ -1,0 +1,234 @@
+[gd_scene load_steps=19 format=3 uid="uid://cvghy44wfoqpx"]
+
+[ext_resource type="Shader" uid="uid://i7f1oyhwffyx" path="res://CardGame/Assets/Misc/CardEffectLine.gdshader" id="1_72ha2"]
+[ext_resource type="Script" uid="uid://byq2xe472vvew" path="res://CardGame/Scenes/TargetLine.cs" id="1_vcqxf"]
+[ext_resource type="Texture2D" uid="uid://xrhmffkq5ye7" path="res://CardGame/Assets/Misc/TargetLineArrow.png" id="2_hefii"]
+
+[sub_resource type="Curve3D" id="Curve3D_72ha2"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0.5, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0, 2, 0, 0),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2yr1s"]
+resource_local_to_scene = true
+render_priority = 10
+shader = ExtResource("1_72ha2")
+shader_parameter/color = Color(1, 0.31, 0.32149982, 0.6745098)
+shader_parameter/speed = 3.0
+shader_parameter/start_time = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0q7pj"]
+render_priority = 30
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_hefii")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+grow = true
+
+[sub_resource type="Curve" id="Curve_g3drk"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 1.2), 0.0, 0.28118172, 0, 0, Vector2(0.58808285, 1.082648), -0.14912878, -0.14912878, 0, 0, Vector2(0.78756475, 0.7149449), -2.2648945, -2.2648945, 0, 0, Vector2(1, 0), -0.825265, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_eci5h"]
+curve = SubResource("Curve_g3drk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rebph"]
+resource_local_to_scene = true
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 0.75
+initial_velocity_max = 0.75
+gravity = Vector3(0, 0, 0.01)
+scale_min = 0.0
+scale_curve = SubResource("CurveTexture_eci5h")
+color = Color(0.12, 1, 0.9266665, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_yc1yu"]
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hefii"]
+resource_local_to_scene = true
+render_priority = 10
+transparency = 1
+depth_draw_mode = 1
+no_depth_test = true
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_hefii")
+texture_filter = 0
+
+[sub_resource type="Curve" id="Curve_hefii"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vcqxf"]
+curve = SubResource("Curve_hefii")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0q7pj"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_vcqxf")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ncxdh"]
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_g3drk"]
+resource_name = "Move"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow3D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8333333, 1),
+"transitions": PackedFloat32Array(1.0352614, 0.49999988, 1.1095707),
+"update": 0,
+"values": [0.0, 0.8461934, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PathFollow3D/GPUParticles3D:process_material:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.96666664, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PathFollow3D/BorderGlowParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_eci5h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PathFollow3D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PathFollow3D/GPUParticles3D:process_material:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PathFollow3D/BorderGlowParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rebph"]
+_data = {
+&"Move": SubResource("Animation_g3drk"),
+&"RESET": SubResource("Animation_eci5h")
+}
+
+[node name="Path3D" type="Path3D" node_paths=PackedStringArray("_csgPolygon", "_gpuParticles", "_explodeEffect", "_animationPlayer")]
+curve = SubResource("Curve3D_72ha2")
+debug_custom_color = Color(1, 1, 1, 1)
+script = ExtResource("1_vcqxf")
+_csgPolygon = NodePath("CSGPolygon3D")
+_gpuParticles = NodePath("PathFollow3D/GPUParticles3D")
+_explodeEffect = NodePath("PathFollow3D/BorderGlowParticles")
+_animationPlayer = NodePath("AnimationPlayer")
+
+[node name="CSGPolygon3D" type="CSGPolygon3D" parent="."]
+material_override = SubResource("ShaderMaterial_2yr1s")
+polygon = PackedVector2Array(-0.004, 0, -0.004, 0.008, 0.004, 0.008, 0.004, 0)
+mode = 2
+path_node = NodePath("..")
+path_interval_type = 0
+path_interval = 0.1
+path_simplify_angle = 0.0
+path_rotation = 2
+path_rotation_accurate = false
+path_local = true
+path_continuous_u = true
+path_u_distance = 1.0
+path_joined = false
+smooth_faces = true
+
+[node name="PathFollow3D" type="PathFollow3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0.9998337, -4.370412e-08, 0, -4.370412e-08, -0.9998337, -1, -4.370412e-08, 1.9103678e-15, 0, 0, 0)
+
+[node name="BorderGlowParticles" type="GPUParticles3D" parent="PathFollow3D"]
+transform = Transform3D(-4.371139e-08, 4.3718202e-08, -1, 1.0001558, -4.37182e-08, -4.370458e-08, -4.3718202e-08, -1.0001558, -4.371139e-08, -0.001, -4.37182e-11, 1.9109833e-18)
+material_override = SubResource("StandardMaterial3D_0q7pj")
+emitting = false
+amount = 10
+lifetime = 0.5
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_rebph")
+draw_pass_1 = SubResource("QuadMesh_yc1yu")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="PathFollow3D"]
+transform = Transform3D(-4.371139e-08, 0, -1, 1, -4.371139e-08, -4.371139e-08, -4.371139e-08, -1, 1.9106855e-15, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_hefii")
+amount = 10
+lifetime = 0.3
+preprocess = 0.5
+interpolate = false
+fract_delta = false
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_0q7pj")
+draw_passes = 2
+draw_pass_1 = SubResource("QuadMesh_ncxdh")
+draw_pass_2 = null
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_rebph")
+}
+speed_scale = 1.5

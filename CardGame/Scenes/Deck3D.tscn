@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0iklo1gk6g0y"]
+
+[ext_resource type="Script" uid="uid://boy323taw052u" path="res://CardGame/Scenes/Deck3D.cs" id="1_rgsmb"]
+
+[node name="Deck3d" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_rgsmb")

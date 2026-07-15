@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://yirehu24xu5e"]
+
+[ext_resource type="Texture2D" uid="uid://csak6cwwfiubb" path="res://CardGame/Assets/Misc/Stars256x256.png" id="1_lbysf"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gy6b8"]
+viewport_path = NodePath("SubViewport3")
+
+[sub_resource type="Gradient" id="Gradient_f4qfb"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_is50s"]
+gradient = SubResource("Gradient_f4qfb")
+
+[node name="CardBattleBackground" type="Node3D"]
+
+[node name="SubViewport3" type="SubViewport" parent="."]
+size = Vector2i(2048, 2048)
+
+[node name="Parallax2D2" type="Parallax2D" parent="SubViewport3"]
+repeat_size = Vector2(256, 256)
+autoscroll = Vector2(4, 0)
+repeat_times = 30
+
+[node name="Sprite2D" type="Sprite2D" parent="SubViewport3/Parallax2D2"]
+texture = ExtResource("1_lbysf")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, -0.16621593, -0.3080134, 0, 0.3080134, -0.16621593, 0.26448774, -3.3872566, -2.7291298)
+visible = false
+texture_filter = 0
+texture = SubResource("ViewportTexture_gy6b8")
+
+[node name="Sprite3D3" type="Sprite3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, -0.16621593, -0.3080134, 0, 0.3080134, -0.16621593, 0.26448774, -1.6223485, -2.7291298)
+visible = false
+texture_filter = 0
+texture = SubResource("ViewportTexture_gy6b8")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(0.4289186, 0, 0, 0, -0.16621593, -0.3080134, 0, 0.3080134, -0.16621593, 0.1837638, -1.7941544, -1.2852526)
+modulate = Color(1, 1, 1, 0.74509805)
+texture_filter = 0
+texture = SubResource("ViewportTexture_gy6b8")
+
+[node name="Sprite3D5" type="Sprite3D" parent="."]
+transform = Transform3D(0.5100822, -0.071426764, -0.11593346, -0.29449615, -0.12371474, -0.20080267, 5.266001e-08, 0.26472065, -0.12512437, 3.0604424, -2.5921214, -1.2852526)
+modulate = Color(1, 1, 1, 0.74509805)
+texture_filter = 0
+texture = SubResource("ViewportTexture_gy6b8")
+
+[node name="Sprite3D4" type="Sprite3D" parent="."]
+transform = Transform3D(57.998642, 0, -4.0041477e-14, 2.2163433e-13, 1.3797614e-06, 10.478301, 0, 31.565264, -4.580211e-07, -10.002939, -3.45009, -5.505753)
+texture_filter = 0
+texture = SubResource("GradientTexture2D_is50s")

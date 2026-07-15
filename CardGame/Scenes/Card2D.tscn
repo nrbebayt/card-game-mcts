@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://dymff2ejspo2u"]
+
+[ext_resource type="Script" uid="uid://e3dhaknht8ms" path="res://CardGame/Scenes/Card2D.cs" id="1_a8ff2"]
+[ext_resource type="Texture2D" uid="uid://bob50635vuraa" path="res://CardGame/Assets/Misc/CardBorder.png" id="1_gbh3b"]
+[ext_resource type="Texture2D" uid="uid://dwd1naneblwpw" path="res://CardGame/Assets/CreatureArtFull/Potplant.png" id="2_a8ff2"]
+
+[node name="Card2D" type="Node2D" node_paths=PackedStringArray("_cardBorder", "_cardArt")]
+texture_filter = 1
+position = Vector2(19, 23)
+script = ExtResource("1_a8ff2")
+_cardBorder = NodePath("CardBorder")
+_cardArt = NodePath("CardArt")
+
+[node name="CardBorder" type="Sprite2D" parent="."]
+texture = ExtResource("1_gbh3b")
+
+[node name="CardArt" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("2_a8ff2")
+region_enabled = true
+region_rect = Rect2(11, 12, 22, 22)

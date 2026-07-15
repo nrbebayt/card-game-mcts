@@ -1,0 +1,77 @@
+[gd_scene load_steps=5 format=3 uid="uid://6gxp7so76taa"]
+
+[ext_resource type="Script" uid="uid://cmv2y37xf457g" path="res://CardGame/Scenes/DuelActor3D.cs" id="1_21m4b"]
+[ext_resource type="PackedScene" uid="uid://43d4k30lh2yb" path="res://CardGame/Scenes/Hand3D.tscn" id="1_dmxye"]
+[ext_resource type="PackedScene" uid="uid://gvbxtlbqnp58" path="res://CardGame/Scenes/Card3D.tscn" id="2_rkexq"]
+[ext_resource type="PackedScene" uid="uid://d0iklo1gk6g0y" path="res://CardGame/Scenes/Deck3D.tscn" id="4_w1vwl"]
+
+[node name="DuelActor3d" type="Node3D" node_paths=PackedStringArray("_deck3D", "_hand3D", "_manaLabel", "_lifeLabel")]
+script = ExtResource("1_21m4b")
+_deck3D = NodePath("Deck3d")
+_hand3D = NodePath("Hand3d")
+_manaLabel = NodePath("CanvasLayer/ManaLabel")
+_lifeLabel = NodePath("CanvasLayer/LifeLabel")
+
+[node name="Hand3d" parent="." instance=ExtResource("1_dmxye")]
+transform = Transform3D(1, 0, 0, 0, 0.97390455, -0.22695738, 0, 0.22695738, 0.97390455, -1.7881393e-07, 0.059104174, 0.45172733)
+
+[node name="Card3D6" parent="Hand3d" instance=ExtResource("2_rkexq")]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="Card3D" parent="." instance=ExtResource("2_rkexq")]
+visible = false
+
+[node name="Card3D2" parent="." instance=ExtResource("2_rkexq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+visible = false
+
+[node name="Card3D3" parent="." instance=ExtResource("2_rkexq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+visible = false
+
+[node name="Deck3d" parent="." instance=ExtResource("4_w1vwl")]
+transform = Transform3D(-0.9657787, -0.01685778, -0.25881898, 0.017452458, -0.9998477, 2.0552848e-10, -0.2587796, -0.004517028, 0.9659257, 1.3512166, 0, 0.0060126185)
+
+[node name="Card3D" parent="Deck3d" instance=ExtResource("2_rkexq")]
+visible = false
+collision_layer = 0
+collision_mask = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ActorName" type="RichTextLabel" parent="CanvasLayer"]
+offset_right = 240.0
+offset_bottom = 88.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Actor"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="LifeLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_top = 70.0
+offset_right = 240.0
+offset_bottom = 158.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Health: "
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="ManaLabel" type="RichTextLabel" parent="CanvasLayer"]
+offset_top = 143.0
+offset_right = 192.0
+offset_bottom = 231.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "Mana:"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0

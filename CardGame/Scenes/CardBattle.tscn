@@ -1,0 +1,517 @@
+[gd_scene load_steps=48 format=3 uid="uid://b6rcxfuhyr0xc"]
+
+[ext_resource type="Script" uid="uid://cjpo2vhnfhtcl" path="res://CardGame/Scenes/CardBattle.cs" id="1_ig1ud"]
+[ext_resource type="PackedScene" uid="uid://yirehu24xu5e" path="res://CardGame/Scenes/CardBattleBackground.tscn" id="4_76lo3"]
+[ext_resource type="Texture2D" uid="uid://dwd1naneblwpw" path="res://CardGame/Assets/CreatureArtFull/Potplant.png" id="5_2yr1s"]
+[ext_resource type="PackedScene" uid="uid://xryswwqmt3tf" path="res://CardGame/Scenes/Card3DFieldZone.tscn" id="5_dnj8x"]
+[ext_resource type="Shader" uid="uid://dgobgh4dr23gm" path="res://CardGame/Scenes/Card3D.gdshader" id="5_ejs8q"]
+[ext_resource type="PackedScene" uid="uid://6gxp7so76taa" path="res://CardGame/Scenes/DuelActor3D.tscn" id="5_t7dhq"]
+[ext_resource type="Script" uid="uid://cs6yvoas2bk1e" path="res://CardGame/Scenes/FullFieldZone.cs" id="8_2yr1s"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_3rhkm"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d6k5c"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_ejs8q")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_3rhkm")
+shader_parameter/color_to_glow = Color(0.039215688, 0.039215688, 0.039215688, 1)
+shader_parameter/enabled = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_76lo3"]
+viewport_path = NodePath("OpponentDuelActor3D/Card3D/SubViewport")
+
+[sub_resource type="Curve" id="Curve_t7dhq"]
+_data = [Vector2(0, 0.3496889), 0.0, 0.0, 0, 0, Vector2(0.24661246, 1), 0.0, 0.0, 0, 0, Vector2(0.5518134, 1), -5.025866, -5.025866, 0, 0, Vector2(1, 0), 0.014473152, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2duu8"]
+curve = SubResource("Curve_t7dhq")
+
+[sub_resource type="Curve" id="Curve_dnj8x"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 0.90129256), 0.0, 0.28118172, 0, 0, Vector2(1, 1.0518265), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1tlmv"]
+curve = SubResource("Curve_dnj8x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2yr1s"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_1tlmv")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2duu8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_dnj8x"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="Curve" id="Curve_mpwix"]
+_data = [Vector2(0, 0.3496889), 0.0, 0.0, 0, 0, Vector2(0.24661246, 1), 0.0, 0.0, 0, 0, Vector2(0.5518134, 1), -5.025866, -5.025866, 0, 0, Vector2(1, 0), 0.014473152, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2yr1s"]
+curve = SubResource("Curve_mpwix")
+
+[sub_resource type="Curve" id="Curve_uussg"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 0.90129256), 0.0, 0.28118172, 0, 0, Vector2(1, 1.0518265), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ejs8q"]
+curve = SubResource("Curve_uussg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d6k5c"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0.01)
+scale_curve = SubResource("CurveTexture_ejs8q")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2yr1s")
+
+[sub_resource type="QuadMesh" id="QuadMesh_35x5e"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4qfb"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("5_2yr1s")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_t7dhq"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_f4qfb")
+size = Vector2(0.5, 0.5)
+center_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_35x5e"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d2xxu"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_ejs8q")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_35x5e")
+shader_parameter/color_to_glow = Color(0.039215688, 0.039215688, 0.039215688, 1)
+shader_parameter/enabled = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f4qfb"]
+viewport_path = NodePath("OpponentDuelActor3D/Card3D2/SubViewport")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ejs8q"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_1tlmv")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2duu8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_d2xxu"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eji4q"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0.01)
+scale_curve = SubResource("CurveTexture_ejs8q")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2yr1s")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ljbpg"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnj8x"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("5_2yr1s")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_2yr1s"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_dnj8x")
+size = Vector2(0.5, 0.5)
+center_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_eji4q"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ljbpg"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_ejs8q")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_eji4q")
+shader_parameter/color_to_glow = Color(0.039215688, 0.039215688, 0.039215688, 1)
+shader_parameter/enabled = false
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t7dhq"]
+viewport_path = NodePath("OpponentDuelActor3D/Card3D3/SubViewport")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3rhkm"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_1tlmv")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2duu8")
+
+[sub_resource type="QuadMesh" id="QuadMesh_qxqq3"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_53ryk"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0.01)
+scale_curve = SubResource("CurveTexture_ejs8q")
+color = Color(0.12, 1, 0.9266665, 1)
+alpha_curve = SubResource("CurveTexture_2yr1s")
+
+[sub_resource type="QuadMesh" id="QuadMesh_bu0ca"]
+resource_local_to_scene = true
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ejs8q"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("5_2yr1s")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_3rhkm"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ejs8q")
+size = Vector2(0.5, 0.5)
+center_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4qfb"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+shadow_color = Color(0, 0, 0, 0.85882354)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t7dhq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+shadow_color = Color(0, 0, 0, 0.85882354)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dnj8x"]
+bg_color = Color(0, 0, 0, 0.7058824)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 15
+border_color = Color(0.93312687, 0.782435, 0.39547616, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0, 0, 0, 1)
+shadow_size = 20
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ejs8q"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_color = Color(0.93333334, 0.78039217, 0.39607844, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2yr1s"]
+bg_color = Color(0, 0, 0, 0.7058824)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 15
+border_color = Color(0.93312687, 0.782435, 0.39547616, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_color = Color(0.9843137, 0.9254902, 1, 0.5686275)
+shadow_size = 20
+shadow_offset = Vector2(0, 10)
+
+[node name="CardBattle" type="Node3D" node_paths=PackedStringArray("_playerDuelActor3D", "_opponentDuelActor3D", "_playerZones", "_opponentZones", "_effectDescription", "_infoBoxCreatureImage", "_camera")]
+script = ExtResource("1_ig1ud")
+_playerDuelActor3D = NodePath("PlayerDuelActor3D")
+_opponentDuelActor3D = NodePath("OpponentDuelActor3D")
+_playerZones = [NodePath("BorderGlowParticles1"), NodePath("BorderGlowParticles2"), NodePath("BorderGlowParticles3")]
+_opponentZones = [NodePath("BorderGlowParticles4"), NodePath("BorderGlowParticles5"), NodePath("BorderGlowParticles6")]
+_effectDescription = NodePath("MarginContainer/MarginContainer/Node2D")
+_infoBoxCreatureImage = NodePath("MarginContainer/MarginContainer2/TextureRect")
+_camera = NodePath("Camera3D")
+_opponentGoFirst = true
+
+[node name="Node3D2" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, 0.9396926, 0, -0.9396926, 0.34202015, 0, 2.107, 0.293)
+current = true
+fov = 55.0
+
+[node name="CardBattleBackground" parent="." instance=ExtResource("4_76lo3")]
+
+[node name="PlayerDuelActor3D" parent="." instance=ExtResource("5_t7dhq")]
+
+[node name="ActorName" parent="PlayerDuelActor3D/CanvasLayer" index="0"]
+offset_left = 1640.0
+offset_top = 808.0
+offset_right = 1880.0
+offset_bottom = 896.0
+text = "Player"
+
+[node name="LifeLabel" parent="PlayerDuelActor3D/CanvasLayer" index="1"]
+offset_left = 1642.0
+offset_top = 882.0
+offset_right = 1789.0
+offset_bottom = 970.0
+text = "Life: "
+horizontal_alignment = 2
+
+[node name="ManaLabel" parent="PlayerDuelActor3D/CanvasLayer" index="2"]
+offset_left = 1642.0
+offset_top = 955.0
+offset_right = 1851.0
+offset_bottom = 1043.0
+text = "Mana: "
+
+[node name="OpponentDuelActor3D" parent="." instance=ExtResource("5_t7dhq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1)
+
+[node name="Hand3d" parent="OpponentDuelActor3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.86602527, -0.49999994, 0, 0.49999994, 0.86602527, -2.3481284e-07, 0.08373216, 1.0836859)
+_yRotation = 180.0
+
+[node name="ViewportTexture" parent="OpponentDuelActor3D/Card3D" index="1"]
+material_override = SubResource("ShaderMaterial_d6k5c")
+texture = SubResource("ViewportTexture_76lo3")
+
+[node name="BorderGlowParticles" parent="OpponentDuelActor3D/Card3D/ViewportTexture" index="0"]
+process_material = SubResource("ParticleProcessMaterial_2yr1s")
+draw_pass_1 = SubResource("QuadMesh_dnj8x")
+
+[node name="SecondaryGlowParticles" parent="OpponentDuelActor3D/Card3D/ViewportTexture" index="1"]
+process_material = SubResource("ParticleProcessMaterial_d6k5c")
+draw_pass_1 = SubResource("QuadMesh_35x5e")
+
+[node name="CreatureSprite3D" parent="OpponentDuelActor3D/Card3D/ProtrudingSprite3D" index="0"]
+draw_pass_1 = SubResource("QuadMesh_t7dhq")
+
+[node name="ViewportTexture" parent="OpponentDuelActor3D/Card3D2" index="1"]
+material_override = SubResource("ShaderMaterial_d2xxu")
+texture = SubResource("ViewportTexture_f4qfb")
+
+[node name="BorderGlowParticles" parent="OpponentDuelActor3D/Card3D2/ViewportTexture" index="0"]
+process_material = SubResource("ParticleProcessMaterial_ejs8q")
+draw_pass_1 = SubResource("QuadMesh_d2xxu")
+
+[node name="SecondaryGlowParticles" parent="OpponentDuelActor3D/Card3D2/ViewportTexture" index="1"]
+process_material = SubResource("ParticleProcessMaterial_eji4q")
+draw_pass_1 = SubResource("QuadMesh_ljbpg")
+
+[node name="CreatureSprite3D" parent="OpponentDuelActor3D/Card3D2/ProtrudingSprite3D" index="0"]
+draw_pass_1 = SubResource("QuadMesh_2yr1s")
+
+[node name="ViewportTexture" parent="OpponentDuelActor3D/Card3D3" index="1"]
+material_override = SubResource("ShaderMaterial_ljbpg")
+texture = SubResource("ViewportTexture_t7dhq")
+
+[node name="BorderGlowParticles" parent="OpponentDuelActor3D/Card3D3/ViewportTexture" index="0"]
+process_material = SubResource("ParticleProcessMaterial_3rhkm")
+draw_pass_1 = SubResource("QuadMesh_qxqq3")
+
+[node name="SecondaryGlowParticles" parent="OpponentDuelActor3D/Card3D3/ViewportTexture" index="1"]
+process_material = SubResource("ParticleProcessMaterial_53ryk")
+draw_pass_1 = SubResource("QuadMesh_bu0ca")
+
+[node name="CreatureSprite3D" parent="OpponentDuelActor3D/Card3D3/ProtrudingSprite3D" index="0"]
+draw_pass_1 = SubResource("QuadMesh_3rhkm")
+
+[node name="ActorName" parent="OpponentDuelActor3D/CanvasLayer" index="0"]
+text = "Opponent"
+
+[node name="LifeLabel" parent="OpponentDuelActor3D/CanvasLayer" index="1"]
+offset_top = 72.0
+offset_bottom = 160.0
+text = "Life: "
+
+[node name="ManaLabel" parent="OpponentDuelActor3D/CanvasLayer" index="2"]
+offset_top = 145.0
+offset_bottom = 233.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="BorderGlowParticles1" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53784347, 0.09644753, -0.079753876)
+_modulate = Color(0.730569, 0.89649206, 0.99999994, 1)
+
+[node name="BorderGlowParticles2" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09644753, -0.079753876)
+_modulate = Color(0.730569, 0.89649206, 0.99999994, 1)
+_index = 1
+
+[node name="BorderGlowParticles7" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(3.825307, 0, 0, 0, 1, 0, 0, 0, 3.055967, 0, -0.19172806, -0.64721)
+script = ExtResource("8_2yr1s")
+_modulate = Color(0.730569, 0.89649206, 0.99999994, 1)
+_index = 7
+
+[node name="BorderGlowParticles" parent="BorderGlowParticles7" index="0"]
+transform = Transform3D(1.2107297, 0, 0, 0, -4.7783203e-08, 1, 0, -1.0931522, -4.3711392e-08, 0, 0.15930635, 0.02612868)
+
+[node name="ZoneBorder" parent="BorderGlowParticles7" index="1"]
+visible = false
+modulate = Color(0.730569, 0.89649206, 0.99999994, 1)
+
+[node name="HoveringRect" parent="BorderGlowParticles7" index="2"]
+transform = Transform3D(0.6330108, 0, 0, 0, -2.6649587e-08, 1.428279, 0, -0.6096713, -6.243205e-08, 0, 0.1357892, 0.0083583)
+
+[node name="BorderGlowParticles3" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5902388, 0.09644753, -0.079753876)
+_modulate = Color(0.730569, 0.89649206, 0.99999994, 1)
+_index = 2
+
+[node name="BorderGlowParticles4" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54706365, 0.09644753, -1.0138079)
+_modulate = Color(1, 0.6363053, 0.62705064, 1)
+_index = 3
+
+[node name="BorderGlowParticles5" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09644753, -1.0138079)
+_modulate = Color(1, 0.6363053, 0.62705064, 1)
+_index = 4
+
+[node name="BorderGlowParticles6" parent="." instance=ExtResource("5_dnj8x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5706213, 0.09644753, -1.0138079)
+_modulate = Color(1, 0.6363053, 0.62705064, 1)
+_index = 5
+
+[node name="Node3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.34202015, 0.9396926, 0, -0.9396926, 0.34202015, 0, 1.927, 0.348)
+
+[node name="oldcameraposition" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 1.597, 1.013)
+
+[node name="MarginContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 37.0
+offset_top = 470.0
+offset_right = 189.0
+offset_bottom = 561.0
+
+[node name="MarginContainer" type="Panel" parent="MarginContainer"]
+layout_mode = 1
+offset_right = 440.0
+offset_bottom = 505.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_f4qfb")
+
+[node name="Node2D" type="RichTextLabel" parent="MarginContainer/MarginContainer"]
+clip_contents = false
+layout_mode = 0
+offset_right = 445.0
+offset_bottom = 252.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "Potplant (Pay X Mana to play)
+
+
+
+Health: 120/120
+
+
+
+
+
+(Pay X Mana to activate effect)"
+fit_content = true
+scroll_active = false
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 54.0
+offset_right = 153.0
+offset_bottom = 198.0
+
+[node name="MarginContainer" type="Panel" parent="MarginContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t7dhq")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/MarginContainer2"]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("5_2yr1s")
+
+[node name="Button" type="Button" parent="MarginContainer"]
+layout_mode = 0
+offset_left = 1422.0
+offset_top = 15.0
+offset_right = 1670.0
+offset_bottom = 90.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_dnj8x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ejs8q")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2yr1s")
+text = "End Turn (Click)"
+
+[connection signal="button_down" from="MarginContainer/Button" to="." method="OnEndTurnButtonDown"]
+
+[editable path="PlayerDuelActor3D"]
+[editable path="OpponentDuelActor3D"]
+[editable path="OpponentDuelActor3D/Card3D"]
+[editable path="OpponentDuelActor3D/Card3D/MarginContainer"]
+[editable path="OpponentDuelActor3D/Card3D2"]
+[editable path="OpponentDuelActor3D/Card3D2/MarginContainer"]
+[editable path="OpponentDuelActor3D/Card3D3"]
+[editable path="OpponentDuelActor3D/Card3D3/MarginContainer"]
+[editable path="BorderGlowParticles7"]

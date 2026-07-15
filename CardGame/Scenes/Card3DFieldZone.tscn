@@ -1,0 +1,113 @@
+[gd_scene load_steps=19 format=3 uid="uid://xryswwqmt3tf"]
+
+[ext_resource type="Script" uid="uid://dsrwud36i1ma0" path="res://CardGame/Scenes/Card3DFieldZone.cs" id="1_1tlmv"]
+[ext_resource type="Texture2D" uid="uid://drcmqesm7qhr6" path="res://CardGame/Assets/Misc/CardZoneBorder.png" id="2_1tlmv"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1tlmv"]
+load_path = "res://.godot/imported/CardBorderGlow.png-4a0119ee14f770b3b41ec8745f324a14.s3tc.ctex"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2duu8"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("CompressedTexture2D_1tlmv")
+texture_filter = 0
+
+[sub_resource type="Curve" id="Curve_1tlmv"]
+_data = [Vector2(0, 0.3496889), 0.0, 0.0, 0, 0, Vector2(0.24661246, 1), 0.0, 0.0, 0, 0, Vector2(0.49728996, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_6y8xx"]
+curve = SubResource("Curve_1tlmv")
+
+[sub_resource type="Curve" id="Curve_2qc0o"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 0.90129256), 0.0, 0.28118172, 0, 0, Vector2(1, 1.0518265), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_1crry"]
+curve = SubResource("Curve_2qc0o")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_chccw"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_1crry")
+color = Color(0.24313726, 0.56078434, 1, 1)
+alpha_curve = SubResource("CurveTexture_6y8xx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_dt76q"]
+size = Vector2(0.4, 0.48)
+
+[sub_resource type="Gradient" id="Gradient_6y8xx"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6y8xx"]
+gradient = SubResource("Gradient_6y8xx")
+width = 80
+height = 86
+
+[sub_resource type="Curve" id="Curve_6y8xx"]
+_data = [Vector2(0, 0.3496889), 0.0, 0.0, 0, 0, Vector2(0.24661246, 1), 0.0, 0.0, 0, 0, Vector2(0.49728996, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_2qc0o"]
+curve = SubResource("Curve_6y8xx")
+
+[sub_resource type="Curve" id="Curve_1crry"]
+_limits = [0.0, 1.2, 0.0, 1.0]
+_data = [Vector2(0, 0.90129256), 0.0, 0.28118172, 0, 0, Vector2(1, 1.0518265), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_chccw"]
+curve = SubResource("Curve_1crry")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dt76q"]
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_chccw")
+color = Color(0.28450012, 1, 0.19, 1)
+alpha_curve = SubResource("CurveTexture_2qc0o")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1tlmv"]
+size = Vector3(0.6230469, 0.6748047, 0.06542969)
+
+[node name="Card3DFieldZone" type="Area3D" node_paths=PackedStringArray("_borderGlowSelectParticles", "_zoneBorder", "_hoveringRect")]
+script = ExtResource("1_1tlmv")
+_borderGlowSelectParticles = NodePath("BorderGlowParticles")
+_zoneBorder = NodePath("ZoneBorder")
+_hoveringRect = NodePath("HoveringRect")
+
+[node name="BorderGlowParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.008544967, -0.008544967)
+material_override = SubResource("StandardMaterial3D_2duu8")
+emitting = false
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_chccw")
+draw_pass_1 = SubResource("QuadMesh_dt76q")
+
+[node name="ZoneBorder" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.005994424, -0.008544967)
+texture_filter = 0
+texture = ExtResource("2_1tlmv")
+
+[node name="HoveringRect" type="Sprite3D" parent="."]
+transform = Transform3D(0.7334319, 0, 0, 0, -3.5275082e-08, 1.428279, 0, -0.8069998, -6.243206e-08, 0, 0.0026609153, -0.008544966)
+visible = false
+modulate = Color(0, 0.92, 0.4906667, 0.32941177)
+texture = SubResource("GradientTexture2D_6y8xx")
+
+[node name="BorderGlowParticles2" type="GPUParticles3D" parent="HoveringRect"]
+transform = Transform3D(2.095, 0, 0, 0, 1.856, 0, 0, 0, 0.905, 0, -9.313226e-10, 0.013751147)
+material_override = SubResource("StandardMaterial3D_2duu8")
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_dt76q")
+draw_pass_1 = SubResource("QuadMesh_dt76q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.008544967, -0.008544967)
+shape = SubResource("BoxShape3D_1tlmv")

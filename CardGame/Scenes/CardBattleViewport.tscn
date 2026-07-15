@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwhhei4ltxpwb"]
+
+[ext_resource type="PackedScene" uid="uid://b6rcxfuhyr0xc" path="res://CardGame/Scenes/CardBattle.tscn" id="1_6s77e"]
+[ext_resource type="Shader" uid="uid://daa1x8w8w45d" path="res://Shaders/CRTShader.gdshader" id="2_xnj7p"]
+[ext_resource type="Script" uid="uid://c4y17uu4cixo7" path="res://Scenes/System/ViewportTexture.cs" id="3_3rfcy"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_or66p"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3rfcy"]
+resource_local_to_scene = true
+shader = ExtResource("2_xnj7p")
+shader_parameter/enabled = true
+shader_parameter/scanline_distance = 5.0
+shader_parameter/tex = SubResource("ViewportTexture_or66p")
+shader_parameter/mask_type = 1
+shader_parameter/curve = 0.0
+shader_parameter/sharpness = 1.0000000237500002
+shader_parameter/color_offset = 0.0
+shader_parameter/brightness = 1.250000059375
+shader_parameter/aspect = 0.75
+shader_parameter/min_scanline_thickness = 0.5000000118750001
+shader_parameter/wobble_strength = 0.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xnj7p"]
+viewport_path = NodePath("SubViewport")
+
+[node name="CardBattleViewportWorld" type="Node3D"]
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1920, 1080)
+
+[node name="CardBattle" parent="SubViewport" instance=ExtResource("1_6s77e")]
+
+[node name="ViewportTexture" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_3rfcy")
+texture = SubResource("ViewportTexture_xnj7p")
+centered = false
+script = ExtResource("3_3rfcy")

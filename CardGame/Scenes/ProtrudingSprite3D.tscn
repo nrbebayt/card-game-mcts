@@ -1,0 +1,118 @@
+[gd_scene load_steps=17 format=3 uid="uid://d2mnxqeocwhl"]
+
+[ext_resource type="Script" uid="uid://uoh470e21syt" path="res://CardGame/Scenes/ProtrudingSprite3D.cs" id="1_nuto7"]
+[ext_resource type="Texture2D" uid="uid://dwd1naneblwpw" path="res://CardGame/Assets/CreatureArtFull/Potplant.png" id="2_xq2ef"]
+[ext_resource type="Texture2D" uid="uid://dje46wpul304w" path="res://CardGame/Assets/Misc/CardConeParticle.png" id="3_ltide"]
+
+[sub_resource type="Curve" id="Curve_3jcdq"]
+_limits = [-0.08, 0.08, 0.0, 1.0]
+_data = [Vector2(0, -0.08), 0.0, 0.0, 0, 0, Vector2(0.49593496, 0.08), 0.0, 0.0, 0, 0, Vector2(1, -0.08), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_3jcdq"]
+curve_y = SubResource("Curve_3jcdq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h3wk3"]
+direction = Vector3(0, 1, 0)
+spread = 0.0
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_3jcdq")
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpwix"]
+resource_local_to_scene = true
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+albedo_texture = ExtResource("2_xq2ef")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_uussg"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_mpwix")
+size = Vector2(0.5, 0.5)
+center_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="Curve" id="Curve_h3wk3"]
+_limits = [0.5, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.1300813, 1), 0.0, 0.0, 0, 0, Vector2(0.25880757, 0.5), 0.0, 0.0, 0, 0, Vector2(0.38888887, 1), 0.0, 0.0, 0, 0, Vector2(0.5054201, 0.5), 0.0, 0.0, 0, 0, Vector2(0.6300813, 1), 0.0, 0.0, 0, 0, Vector2(0.7533876, 0.5), 0.0, 0.0, 0, 0, Vector2(0.8753388, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5), 0.0, 0.0, 0, 0]
+point_count = 9
+
+[sub_resource type="CurveTexture" id="CurveTexture_3jcdq"]
+curve = SubResource("Curve_h3wk3")
+
+[sub_resource type="Gradient" id="Gradient_3jcdq"]
+offsets = PackedFloat32Array(0, 0.18960674, 0.44101125, 0.619382, 0.83567417)
+colors = PackedColorArray(0, 0.6392157, 1, 1, 0, 1, 0.5568628, 1, 0, 0.6392157, 1, 1, 0, 1, 0.69411767, 1, 0, 0.6392157, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h3wk3"]
+gradient = SubResource("Gradient_3jcdq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_na38n"]
+particle_flag_rotate_y = true
+angular_velocity_min = 29.999983
+angular_velocity_max = 29.999983
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_h3wk3")
+alpha_curve = SubResource("CurveTexture_3jcdq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uussg"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("3_ltide")
+uv1_offset = Vector3(0, 0, 1.075)
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_na38n"]
+material = SubResource("StandardMaterial3D_uussg")
+top_radius = 0.25
+bottom_radius = 0.1
+height = 0.075
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3jcdq"]
+material = SubResource("StandardMaterial3D_uussg")
+top_radius = 0.175
+bottom_radius = 0.1
+height = 0.165
+cap_top = false
+cap_bottom = false
+
+[node name="ProtrudingSprite3D" type="Node3D"]
+script = ExtResource("1_nuto7")
+
+[node name="CreatureSprite3D" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7071067, 0.7071067, 0, -0.7071067, 0.7071067, 0, 0.087149076, -0.035336077)
+amount = 1
+lifetime = 1.5
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_h3wk3")
+draw_pass_1 = SubResource("QuadMesh_uussg")
+
+[node name="Particles" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.98150027, 0.19145998, 0, -0.19145998, 0.98150027, 0, 0.2285704, -0.10887517)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Particles"]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, -0.16220558, 0.013059683)
+amount = 1
+lifetime = 20.000000000000004
+speed_scale = 4.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_na38n")
+draw_pass_1 = SubResource("CylinderMesh_na38n")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="Particles"]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, -0.117, 0.013)
+amount = 1
+lifetime = 20.000000000000004
+preprocess = 2.5
+speed_scale = 4.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_na38n")
+draw_pass_1 = SubResource("CylinderMesh_3jcdq")

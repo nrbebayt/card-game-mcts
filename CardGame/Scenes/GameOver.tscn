@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://n5vdu88ee7yo"]
+
+[node name="GameOver" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = 128
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6901961)
+
+[node name="Node2D" type="RichTextLabel" parent="CanvasLayer/ColorRect"]
+clip_contents = false
+layout_mode = 0
+offset_left = 577.0
+offset_top = 487.0
+offset_right = 1382.0
+offset_bottom = 597.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "GAME COMPLETED"
+fit_content = true
+scroll_active = false
+
+[node name="Node2D" type="RichTextLabel" parent="CanvasLayer/ColorRect/Node2D"]
+clip_contents = false
+layout_mode = 0
+offset_left = 67.0
+offset_top = 131.0
+offset_right = 819.0
+offset_bottom = 297.0
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 60
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
